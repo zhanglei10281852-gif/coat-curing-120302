@@ -1,0 +1,82 @@
+{
+  "zones": {
+    "Z1": {
+      "limitsKw": 46,
+      "damperDelayMin": [
+        8,
+        14
+      ]
+    },
+    "Z2": {
+      "limitsKw": 34,
+      "damperDelayMin": [
+        12,
+        20
+      ]
+    }
+  },
+  "sources": {
+    "recovery": {
+      "kw": [
+        21,
+        28
+      ],
+      "factor": [
+        0.04,
+        0.07
+      ]
+    },
+    "electric": {
+      "totalKw": 52,
+      "factor": [
+        0.35,
+        0.45
+      ]
+    }
+  },
+  "families": {
+    "body": {
+      "loC": 153,
+      "holdMin": 31,
+      "maxRampCPerMin": 5,
+      "maxRebakes": 1
+    },
+    "thin": {
+      "loC": 144,
+      "holdMin": 23,
+      "maxRampCPerMin": 7,
+      "maxRebakes": 2
+    }
+  },
+  "loads": {
+    "B7": {
+      "family": "body",
+      "rack": "K1"
+    },
+    "B8": {
+      "family": "thin",
+      "rack": "K2"
+    },
+    "B9": {
+      "family": "thin",
+      "rack": "K3"
+    }
+  },
+  "orders": {
+    "A": {
+      "item": "B8",
+      "family": "thin",
+      "maxKgCO2": 1.7,
+      "due": 214,
+      "substitute": [
+        "B9"
+      ]
+    },
+    "B": {
+      "item": "B7",
+      "family": "body",
+      "maxKgCO2": 5.2,
+      "due": 230
+    }
+  }
+}

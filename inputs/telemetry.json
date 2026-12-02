@@ -1,0 +1,171 @@
+{
+  "events": [
+    {
+      "receivedAt": 87,
+      "device": "K1",
+      "type": "enter",
+      "payload": {
+        "part": "B7",
+        "zone": "Z1",
+        "fit": "r7",
+        "at": 86
+      }
+    },
+    {
+      "receivedAt": 95,
+      "device": "K2",
+      "type": "enter",
+      "payload": {
+        "part": "B8",
+        "zone": "Z2",
+        "fit": "r8",
+        "at": 94
+      }
+    },
+    {
+      "receivedAt": 105,
+      "device": "K2",
+      "type": "temperature",
+      "payload": {
+        "part": "B8",
+        "zone": "Z2",
+        "fit": "r8",
+        "from": 98,
+        "to": 104,
+        "C": [
+          145,
+          150
+        ]
+      }
+    },
+    {
+      "receivedAt": 110,
+      "device": "air",
+      "type": "applied",
+      "payload": {
+        "source": "recovery",
+        "cmd": "s2",
+        "zone": "Z2",
+        "at": 107
+      }
+    },
+    {
+      "receivedAt": 126,
+      "device": "K1",
+      "type": "temperature",
+      "payload": {
+        "part": "B7",
+        "zone": "Z1",
+        "fit": "r7",
+        "from": 111,
+        "to": 125,
+        "C": [
+          153,
+          159
+        ]
+      }
+    },
+    {
+      "receivedAt": 131,
+      "device": "air",
+      "type": "position",
+      "payload": {
+        "source": "recovery",
+        "cmd": "s6",
+        "zone": "transition",
+        "at": 129
+      }
+    },
+    {
+      "receivedAt": 141,
+      "device": "air",
+      "type": "position",
+      "payload": {
+        "source": "recovery",
+        "cmd": "s6",
+        "zone": "Z1",
+        "at": 138
+      }
+    },
+    {
+      "receivedAt": 150,
+      "device": "K2",
+      "type": "transfer",
+      "payload": {
+        "part": "B8",
+        "oldFit": "r8",
+        "newFit": "r9",
+        "zone": "Z1",
+        "at": 148
+      }
+    },
+    {
+      "receivedAt": 153,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "zone": "Z2",
+        "from": 130,
+        "to": 147,
+        "kWh": [
+          3.3,
+          4.5
+        ],
+        "state": "backup"
+      }
+    },
+    {
+      "receivedAt": 172,
+      "device": "qc",
+      "type": "finish",
+      "payload": {
+        "part": "B8",
+        "fit": "r9",
+        "result": "pass",
+        "at": 170
+      }
+    },
+    {
+      "receivedAt": 184,
+      "device": "K3",
+      "type": "temperature",
+      "payload": {
+        "part": "B9",
+        "zone": "Z2",
+        "fit": "r10",
+        "from": 153,
+        "to": 181,
+        "C": [
+          144,
+          148
+        ]
+      }
+    },
+    {
+      "receivedAt": 193,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "zone": "Z2",
+        "from": 153,
+        "to": 182,
+        "kWh": [
+          1.1,
+          1.4
+        ],
+        "material": "B9"
+      }
+    },
+    {
+      "receivedAt": 199,
+      "device": "dock",
+      "type": "loaded",
+      "payload": {
+        "order": "A",
+        "part": "B8",
+        "receipt": "A27",
+        "at": 197
+      }
+    }
+  ]
+}
