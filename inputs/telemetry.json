@@ -104,25 +104,43 @@
       "device": "electric",
       "type": "interval",
       "payload": {
+        "id": "z2b",
         "zone": "Z2",
         "from": 130,
         "to": 147,
         "kWh": [
-          3.3,
-          4.5
+          3.0,
+          3.4
         ],
-        "state": "backup"
+        "state": "backup",
+        "material": "B8"
       }
     },
     {
-      "receivedAt": 172,
+      "receivedAt": 174,
+      "device": "K2",
+      "type": "temperature",
+      "payload": {
+        "part": "B8",
+        "zone": "Z1",
+        "fit": "r9",
+        "from": 148,
+        "to": 173,
+        "C": [
+          145,
+          150
+        ]
+      }
+    },
+    {
+      "receivedAt": 176,
       "device": "qc",
       "type": "finish",
       "payload": {
         "part": "B8",
         "fit": "r9",
         "result": "pass",
-        "at": 170
+        "at": 174
       }
     },
     {
@@ -139,6 +157,17 @@
           144,
           148
         ]
+      }
+    },
+    {
+      "receivedAt": 190,
+      "device": "qc",
+      "type": "finish",
+      "payload": {
+        "part": "B9",
+        "fit": "r10",
+        "result": "pass",
+        "at": 189
       }
     },
     {
@@ -165,6 +194,24 @@
         "part": "B8",
         "receipt": "A27",
         "at": 197
+      }
+    },
+    {
+      "receivedAt": 206,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "id": "z2c",
+        "replaces": "z2b",
+        "zone": "Z2",
+        "from": 130,
+        "to": 147,
+        "kWh": [
+          3.3,
+          4.5
+        ],
+        "state": "backup",
+        "material": "B8"
       }
     }
   ]
