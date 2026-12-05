@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>固化排产与低碳工件交割</title>
+<style>
+  :root { --bg:#0f1420; --card:#182032; --line:#2a3650; --txt:#e8edf7; --mut:#93a0bd; --ok:#35d07f; --warn:#f5a524; --bad:#f0566a; --accent:#5b8cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:linear-gradient(120deg,#16203a,#101626); position:sticky; top:0; z-index:5; }
+  header h1 { font-size:18px; margin:0; font-weight:700; }
+  header .clock { color:var(--mut); font-variant-numeric:tabular-nums; }
+  .spacer { flex:1; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-size:13px; cursor:pointer; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--txt); }
+  button:disabled { opacity:.5; cursor:wait; }
+  main { padding:20px 24px 60px; max-width:1280px; margin:0 auto; display:grid; gap:18px; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); }
+  section.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  section.card h2 { font-size:15px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+  section.card h2 .n { background:var(--accent); color:#fff; border-radius:6px; font-size:12px; padding:1px 7px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; white-space:nowrap; }
+  tr:last-child td { border-bottom:0; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; white-space:nowrap; }
+  .ok { background:rgba(53,208,127,.15); color:var(--ok); }
+  .warn { background:rgba(245,165,36,.16); color:var(--warn); }
+  .bad { background:rgba(240,86,106,.16); color:var(--bad); }
+  .mut { color:var(--mut); }
+  code { background:#0c111d; border:1px solid var(--line); border-radius:5px; padding:0 5px; font-size:12px; }
+  .sub { color:var(--mut); font-size:12px; margin-top:4px; }
+  .err { color:var(--bad); white-space:pre-wrap; }
+  details { margin-top:8px; }
+  summary { cursor:pointer; color:var(--accent); font-size:12px; }
+  .log { max-height:220px; overflow:auto; background:#0c111d; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12px; }
+  .log div { color:var(--mut); }
+  .log b { color:var(--txt); font-weight:600; }
+  footer { color:var(--mut); font-size:12px; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔥 固化排产与低碳工件交割</h1>
+  <span class="clock" id="clock">场景时钟 t=—</span>
+  <span class="spacer"></span>
+  <button class="ghost" id="refresh">刷新</button>
+  <button id="runDemo">运行新件/新单/设备反馈剧本</button>
+</header>
+<main>
+  <div id="banner"></div>
+  <section class="card">
+    <h2><span class="n">一</span>哪些件真正交给了哪笔订单 <span class="sub">（合同放行，区别于 dock 装车观测）</span></h2>
+    <div id="deliveries"></div>
+    <h2 style="margin-top:16px">原收据复核（已随货原配件可按收据追溯质量与来源）</h2>
+    <div id="receipts"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2><span class="n">二</span>工件固化取证</h2>
+      <div id="parts"></div>
+    </section>
+    <section class="card">
+      <h2><span class="n">四</span>余下电炉窗口还够谁用</h2>
+      <div id="window"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2><span class="n">三</span>哪些能源来源有证</h2>
+    <div id="energy"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">五</span>订单看板与排产建议</h2>
+    <div id="board"></div>
+  </section>
+
+  <section class="card" id="logCard" hidden>
+    <h2>剧本操作日志</h2>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+<footer>Node.js 本地项目 · 数据为合成设备资料 · 取证规则见 src/lib（连续保持 / fit 对应 / 更正链 / 车体承诺优先）</footer>
+
+<script>
+const $ = (id) => document.getElementById(id)
+const esc = (v) => String(v ?? '—').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const rng = (r) => Array.isArray(r) ? `[${Number(r[0]).toFixed(2)}, ${Number(r[1]).toFixed(2)}]` : '—'
+const tag = (cls, text) => `<span class="tag ${cls}">${esc(text)}</span>`
+const statusTag = (s) => s === 'within' ? tag('ok','碳达标') : s === 'over' ? tag('bad','碳超标') : s === 'uncertain' ? tag('warn','碳区间跨限') : tag('mut', s ?? '无碳证据')
+
+async function getJson(url) {
+  const r = await fetch(url)
+  if (!r.ok) throw new Error((await r.text()) || r.status)
+  return r.json()
+}
+
+function renderDeliveries(s) {
+  if (!s.deliveries.length) { $('deliveries').innerHTML = '<p class="mut">暂无合同放行记录（种子资料仅有 dock 装车观测）。</p>'; return }
+  let html = '<table><thead><tr><th>订单</th><th>交付件</th><th>方式</th><th>时刻</th><th>质量/同族/碳/交期</th><th>证明</th></tr></thead><tbody>'
+  for (const d of s.deliveries) {
+    const mode = d.mode === 'substitute' ? '等效替代' : (d.variance ? '原件+接受差额' : '原件')
+    const proof = d.equivalenceCertificate ? `<code>${esc(d.equivalenceCertificate.id)}</code>` : (d.varianceRecord ? `<code>${esc(d.varianceRecord.id)}</code><div class="sub">中枢差额 ${d.varianceRecord.gapCentralKg}kg / 保守 ${d.varianceRecord.gapConservativeKg}kg</div>` : '合同放行')
+    const due = d.gates.due == null ? '无交期' : (d.gates.due ? '准时' : `晚${d.gates.lateMin}min`)
+    html += `<tr><td><b>${esc(d.orderId)}</b></td><td>${esc(d.partId)}</td><td>${esc(mode)}</td><td>t=${d.at}</td>
+      <td>${d.gates.quality ? tag('ok','质量') : tag('bad','质量')} ${d.gates.family ? tag('ok','等效') : tag('bad','非等效')} ${d.gates.carbon ? tag('ok','碳过') : statusTag(d.carbon?.status)} ${d.gates.due ? tag('ok',due) : tag('warn',due)}</td>
+      <td>${proof}</td></tr>`
+  }
+  html += '</tbody></table>'
+  $('deliveries').innerHTML = html
+}
+
+function renderReceipts(s) {
+  let html = '<table><thead><tr><th>收据</th><th>件/订单</th><th>dock</th><th>质量与来源复核</th></tr></thead><tbody>'
+  for (const r of s.receipts) {
+    const dk = r.dockRecord ?? {}
+    const q = r.part?.curing
+    const qt = q ? (q.qualityReady ? tag('ok','固化可证+QC pass') : tag('bad', q.blockers.join('；'))) : tag('mut','无档案')
+    const e = r.energyAndSource
+    html += `<tr><td><code>${esc(r.receipt)}</code></td><td>${esc(dk.partId ?? '?')} / ${esc(dk.orderId ?? '?')}</td><td>t=${dk.at ?? '—'}</td>
+      <td>${qt}<div class="sub">碳证据 ${e ? rng(e.totalCo2KgRange) + ' kgCO₂' : '无'}；电表链 ${(e?.electricEvidence ?? []).map(x => `${x.id}(${x.status})`).join('、') || '—'}；风门 ${(r.routing ?? []).map(x => `${x.cmd}→${x.zone}`).join('、') || '—'}</div></td></tr>`
+  }
+  html += '</tbody></table>'
+  $('receipts').innerHTML = html
+}
+
+function renderParts(s) {
+  let html = '<table><thead><tr><th>件</th><th>族/代次/区</th><th>连续达标</th><th>可证完成/QC</th><th>结论</th></tr></thead><tbody>'
+  for (const p of s.parts) {
+    const concl = p.qualityReady ? tag('ok','可交货') : (p.cureComplete ? tag('warn','固化可证·待QC') : tag('bad','未完成'))
+    html += `<tr><td><b>${esc(p.part)}</b></td><td>${esc(p.family)}<br><span class="sub">${esc(p.currentFit ?? '-')} / ${esc(p.zone ?? '-')}</span></td>
+      <td>${p.bestRunMin}/${p.requiredHoldMin} min</td><td>${p.curedAt != null ? 't='+p.curedAt : '—'}<br><span class="sub">${p.qcPass ? 'QC pass@'+p.qcAt : '无QC'}</span></td><td>${concl}${p.blockers.length ? `<div class="sub err">${esc(p.blockers.join('；'))}</div>` : ''}</td></tr>`
+  }
+  html += '</tbody></table>'
+  $('parts').innerHTML = html
+}
+
+function renderEnergy(s) {
+  const e = s.energy
+  let html = `<p class="sub">电炉：有效计量区间 <b>${e.sources.electric.authoritativeRecords}</b> 条、更正留痕 ${e.sources.electric.supersededRecords} 条，有效电量 ${rng(e.sources.electric.totalKwhRange)} kWh；回收热风：路由段 <b>${e.sources.recovery.routingSegments}</b> 个，功率 ${rng(e.sources.recovery.kwRange)} kW（风门可证、电量估算）。</p>`
+  html += '<table><thead><tr><th>证书</th><th>来源/等级</th><th>状态</th><th>证据内容</th></tr></thead><tbody>'
+  for (const c of e.certificates) {
+    const st = c.status === 'certified' ? tag('ok','有证') : tag('warn', c.status)
+    const detail = c.source === 'electric'
+      ? `电表 <code>${esc(c.id)}</code> t[${c.window?.from},${c.window?.to}] ${esc(c.part ?? '')} ${rng(c.kwhRange)}kWh / CO₂ ${rng(c.co2KgRange)}${c.replaces ? `；更正链 replaces <code>${esc(c.replaces)}</code>${c.supersededBy ? ` → <code>${esc(c.supersededBy)}</code>` : ''}` : ''}`
+      : `风门 <code>${esc(c.cmd)}</code>→${esc(c.zone)} 到位@${c.positionAt}（${esc(c.positionEvidence)}），延迟 ${rng(c.delayRange)}，可用 ${rng(c.availableRange)}；分摊件 ${esc((c.allocatedParts ?? []).join('/'))}`
+    html += `<tr><td><code>${esc(c.certId)}</code></td><td>${esc(c.source)}<div class="sub">${esc(c.evidenceLevel)}</div></td><td>${st}</td><td>${detail}</td></tr>`
+  }
+  html += '</tbody></table>'
+  $('energy').innerHTML = html
+}
+
+function renderWindow(s) {
+  const w = s.electricWindow
+  let html = `<p class="sub">窗口 t=[${w.from},${w.to}]；总功率 ${w.constraints.totalKw}kW；全局剩余 <b>${w.globalBudget.remainingKwh} kWh</b>（上限 ${w.globalBudget.capKwh}，窗口内锁定 ${w.globalBudget.reservedKwh}）；Z1 剩余 ${w.zoneBudget.Z1?.remainingKwh ?? '—'} / Z2 剩余 ${w.zoneBudget.Z2?.remainingKwh ?? '—'} kWh。</p>`
+  for (const r of w.protectedReservations) {
+    html += `<div style="margin:6px 0">🔒 ${tag('warn','车体承诺优先')} <b>${esc(r.part)}</b> ${esc(r.zone)} t[${r.from},${r.to}] @${r.kw}kW <span class="sub">${esc(r.label)}</span></div>`
+  }
+  html += '<table><thead><tr><th>订单</th><th>件</th><th>族</th><th>结论</th><th>依据</th></tr></thead><tbody>'
+  for (const r of w.orderResults ?? []) {
+    const t = r.fits === true ? tag('ok','够') : (r.fits === false ? tag('bad','不够/不可接') : tag('mut','?'))
+    html += `<tr><td><b>${esc(r.orderId)}</b></td><td>${esc(r.partId)}</td><td>${esc(r.family)}</td><td>${t}</td><td class="sub">${esc(r.detail ?? (r.reasons ?? []).join('；'))}</td></tr>`
+  }
+  html += '</tbody></table>'
+  $('window').innerHTML = html
+}
+
+function renderBoard(s) {
+  let html = '<table><thead><tr><th>订单</th><th>绑定/替代</th><th>碳上限/交期</th><th>候选判定</th><th>建议</th></tr></thead><tbody>'
+  for (const row of s.board) {
+    const o = row.order
+    const cands = row.candidates.map(c => {
+      const q = c.qualityReady ? tag('ok','质量✓') : tag('bad','质量✗')
+      const carb = statusTag(c.carbonStatus)
+      const sub = c.isDeclaredSubstitute ? ` ${tag('ok','声明替代')}` : ''
+      return `<div style="margin:3px 0">${esc(c.partId)}${c.isBound ? '（绑定）' : ''}${sub} ${q} ${carb} <span class="sub">CO₂ ${rng(c.carbonRange)}</span></div>`
+    }).join('')
+    const rec = row.recommendation
+    html += `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.item)}<div class="sub">替代: ${esc((o.substitute ?? []).join(',') || '—')}</div></td>
+      <td>${o.maxKgCO2 ?? '—'}kg<br><span class="sub">due t=${o.due ?? '—'} · ${esc(row.dueState ?? '-')}</span></td>
+      <td>${cands}</td><td><code>${esc(rec.kind)}</code> ${rec.partId ? esc(rec.partId) : ''}${rec.blockers ? `<div class="sub err">${esc(rec.blockers.join('；'))}</div>` : ''}</td></tr>`
+  }
+  html += '</tbody></table>'
+  $('board').innerHTML = html
+}
+
+async function refresh() {
+  try {
+    const s = await getJson('/api/summary')
+    $('clock').textContent = `场景时钟 t=${s.clock} 分钟`
+    renderDeliveries(s); renderReceipts(s); renderParts(s); renderEnergy(s); renderWindow(s); renderBoard(s)
+    $('banner').innerHTML = ''
+  } catch (e) {
+    $('banner').innerHTML = `<section class="card err">加载失败：${esc(e.message)}（请确认服务已启动：npm run serve）</section>`
+  }
+}
+
+$('refresh').onclick = refresh
+$('runDemo').onclick = async (ev) => {
+  const btn = ev.currentTarget; btn.disabled = true; btn.textContent = '剧本执行中…'
+  try {
+    const r = await fetch('/api/demo', { method: 'POST' })
+    const data = await r.json()
+    if (!r.ok) throw new Error(data.error || r.status)
+    $('logCard').hidden = false
+    $('log').innerHTML = (data.log ?? []).map(l => `<div><b>t=${l.at}</b> ${esc(l.msg)}</div>`).join('')
+    await refresh()
+  } catch (e) {
+    $('banner').innerHTML = `<section class="card err">剧本执行失败：${esc(e.message)}</section>`
+  } finally {
+    btn.disabled = false; btn.textContent = '运行新件/新单/设备反馈剧本'
+  }
+}
+refresh()
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "horizonMin": 120,
+  "inletC": 40,
+  "processKw": { "body": 16, "thin": 7 },
+  "backupKw": { "body": 7, "thin": 3 },
+  "bodyPromiseKw": 20,
+  "note": "本地排产参数（可选）。缺省时使用 src/lib/capacity.mjs 内置默认；时间轴与 inputs/*.json 同一分钟轴。"
+}

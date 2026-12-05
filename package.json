@@ -7,6 +7,12 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
-  }
+    "test": "node --test",
+    "start": "node src/cli.mjs serve",
+    "demo": "node scripts/demo.mjs",
+    "analyze": "node src/cli.mjs analyze",
+    "serve": "node src/cli.mjs serve",
+    "check": "node --test && node scripts/demo.mjs --check"
+  },
+  "description": "固化排产与低碳工件交割：可接模拟烘道、电表、工件测温、风门与终检台的本地 Node.js 项目"
 }

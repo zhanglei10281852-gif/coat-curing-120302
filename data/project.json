@@ -1,0 +1,1221 @@
+{
+  "format": "coat-curing-project/1",
+  "site": {
+    "zones": {
+      "Z1": {
+        "limitsKw": 46,
+        "damperDelayMin": [
+          8,
+          14
+        ]
+      },
+      "Z2": {
+        "limitsKw": 34,
+        "damperDelayMin": [
+          12,
+          20
+        ]
+      }
+    },
+    "sources": {
+      "recovery": {
+        "kw": [
+          21,
+          28
+        ],
+        "factor": [
+          0.04,
+          0.07
+        ]
+      },
+      "electric": {
+        "totalKw": 52,
+        "factor": [
+          0.35,
+          0.45
+        ]
+      }
+    },
+    "families": {
+      "body": {
+        "loC": 153,
+        "holdMin": 31,
+        "maxRampCPerMin": 5,
+        "maxRebakes": 1
+      },
+      "thin": {
+        "loC": 144,
+        "holdMin": 23,
+        "maxRampCPerMin": 7,
+        "maxRebakes": 2
+      }
+    },
+    "loads": {
+      "B7": {
+        "family": "body",
+        "rack": "K1"
+      },
+      "B8": {
+        "family": "thin",
+        "rack": "K2"
+      },
+      "B9": {
+        "family": "thin",
+        "rack": "K3"
+      }
+    },
+    "orders": {
+      "A": {
+        "item": "B8",
+        "family": "thin",
+        "maxKgCO2": 1.7,
+        "due": 214,
+        "substitute": [
+          "B9"
+        ]
+      },
+      "B": {
+        "item": "B7",
+        "family": "body",
+        "maxKgCO2": 5.2,
+        "due": 230
+      }
+    }
+  },
+  "plan": {
+    "horizonMin": 120,
+    "inletC": 40,
+    "processKw": {
+      "body": 16,
+      "thin": 7
+    },
+    "backupKw": {
+      "body": 7,
+      "thin": 3
+    },
+    "bodyPromiseKw": 20,
+    "note": "本地排产参数（可选）。缺省时使用 src/lib/capacity.mjs 内置默认；时间轴与 inputs/*.json 同一分钟轴。"
+  },
+  "events": [
+    {
+      "receivedAt": 87,
+      "device": "K1",
+      "type": "enter",
+      "payload": {
+        "part": "B7",
+        "zone": "Z1",
+        "fit": "r7",
+        "at": 86
+      }
+    },
+    {
+      "receivedAt": 95,
+      "device": "K2",
+      "type": "enter",
+      "payload": {
+        "part": "B8",
+        "zone": "Z2",
+        "fit": "r8",
+        "at": 94
+      }
+    },
+    {
+      "receivedAt": 105,
+      "device": "K2",
+      "type": "temperature",
+      "payload": {
+        "part": "B8",
+        "zone": "Z2",
+        "fit": "r8",
+        "from": 98,
+        "to": 104,
+        "C": [
+          145,
+          150
+        ]
+      }
+    },
+    {
+      "receivedAt": 110,
+      "device": "air",
+      "type": "applied",
+      "payload": {
+        "source": "recovery",
+        "cmd": "s2",
+        "zone": "Z2",
+        "at": 107
+      }
+    },
+    {
+      "receivedAt": 126,
+      "device": "K1",
+      "type": "temperature",
+      "payload": {
+        "part": "B7",
+        "zone": "Z1",
+        "fit": "r7",
+        "from": 111,
+        "to": 125,
+        "C": [
+          153,
+          159
+        ]
+      }
+    },
+    {
+      "receivedAt": 131,
+      "device": "air",
+      "type": "position",
+      "payload": {
+        "source": "recovery",
+        "cmd": "s6",
+        "zone": "transition",
+        "at": 129
+      }
+    },
+    {
+      "receivedAt": 141,
+      "device": "air",
+      "type": "position",
+      "payload": {
+        "source": "recovery",
+        "cmd": "s6",
+        "zone": "Z1",
+        "at": 138
+      }
+    },
+    {
+      "receivedAt": 150,
+      "device": "K2",
+      "type": "transfer",
+      "payload": {
+        "part": "B8",
+        "oldFit": "r8",
+        "newFit": "r9",
+        "zone": "Z1",
+        "at": 148
+      }
+    },
+    {
+      "receivedAt": 153,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "id": "z2b",
+        "zone": "Z2",
+        "from": 130,
+        "to": 147,
+        "kWh": [
+          3,
+          3.4
+        ],
+        "state": "backup",
+        "material": "B8"
+      }
+    },
+    {
+      "receivedAt": 174,
+      "device": "K2",
+      "type": "temperature",
+      "payload": {
+        "part": "B8",
+        "zone": "Z1",
+        "fit": "r9",
+        "from": 148,
+        "to": 173,
+        "C": [
+          145,
+          150
+        ]
+      }
+    },
+    {
+      "receivedAt": 176,
+      "device": "qc",
+      "type": "finish",
+      "payload": {
+        "part": "B8",
+        "fit": "r9",
+        "result": "pass",
+        "at": 174
+      }
+    },
+    {
+      "receivedAt": 184,
+      "device": "K3",
+      "type": "temperature",
+      "payload": {
+        "part": "B9",
+        "zone": "Z2",
+        "fit": "r10",
+        "from": 153,
+        "to": 181,
+        "C": [
+          144,
+          148
+        ]
+      }
+    },
+    {
+      "receivedAt": 190,
+      "device": "qc",
+      "type": "finish",
+      "payload": {
+        "part": "B9",
+        "fit": "r10",
+        "result": "pass",
+        "at": 189
+      }
+    },
+    {
+      "receivedAt": 193,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "zone": "Z2",
+        "from": 153,
+        "to": 182,
+        "kWh": [
+          1.1,
+          1.4
+        ],
+        "material": "B9"
+      }
+    },
+    {
+      "receivedAt": 199,
+      "device": "dock",
+      "type": "loaded",
+      "payload": {
+        "order": "A",
+        "part": "B8",
+        "receipt": "A27",
+        "at": 197
+      }
+    },
+    {
+      "receivedAt": 206,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "id": "z2c",
+        "replaces": "z2b",
+        "zone": "Z2",
+        "from": 130,
+        "to": 147,
+        "kWh": [
+          3.3,
+          4.5
+        ],
+        "state": "backup",
+        "material": "B8"
+      }
+    },
+    {
+      "receivedAt": 209,
+      "device": "K4",
+      "type": "enter",
+      "payload": {
+        "part": "B10",
+        "zone": "Z2",
+        "fit": "r11",
+        "at": 208
+      }
+    },
+    {
+      "receivedAt": 213,
+      "device": "K5",
+      "type": "enter",
+      "payload": {
+        "part": "B11",
+        "zone": "Z1",
+        "fit": "r12",
+        "at": 212
+      }
+    },
+    {
+      "receivedAt": 225,
+      "device": "K4",
+      "type": "temperature",
+      "payload": {
+        "part": "B10",
+        "zone": "Z2",
+        "fit": "r11",
+        "from": 208,
+        "to": 224,
+        "C": [
+          55,
+          139
+        ]
+      }
+    },
+    {
+      "receivedAt": 225,
+      "device": "K5",
+      "type": "temperature",
+      "payload": {
+        "part": "B11",
+        "zone": "Z1",
+        "fit": "r12",
+        "from": 212,
+        "to": 224,
+        "C": [
+          120,
+          163
+        ]
+      }
+    },
+    {
+      "receivedAt": 231,
+      "device": "K6",
+      "type": "enter",
+      "payload": {
+        "part": "B12",
+        "zone": "Z2",
+        "fit": "r13",
+        "at": 230
+      }
+    },
+    {
+      "receivedAt": 241,
+      "device": "K1",
+      "type": "temperature",
+      "payload": {
+        "part": "B7",
+        "zone": "Z1",
+        "fit": "r7",
+        "from": 207,
+        "to": 240,
+        "C": [
+          156,
+          163
+        ]
+      }
+    },
+    {
+      "receivedAt": 241,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "id": "m-b7",
+        "zone": "Z1",
+        "from": 208,
+        "to": 240,
+        "kWh": [
+          2.87,
+          2.99
+        ],
+        "material": "B7",
+        "state": "reheat-backup"
+      }
+    },
+    {
+      "receivedAt": 245,
+      "device": "qc",
+      "type": "finish",
+      "payload": {
+        "part": "B7",
+        "fit": "r7",
+        "result": "pass",
+        "at": 244
+      }
+    },
+    {
+      "receivedAt": 249,
+      "device": "dock",
+      "type": "loaded",
+      "payload": {
+        "order": "B",
+        "part": "B7",
+        "receipt": "B31",
+        "at": 248
+      }
+    },
+    {
+      "receivedAt": 249,
+      "device": "K4",
+      "type": "temperature",
+      "payload": {
+        "part": "B10",
+        "zone": "Z2",
+        "fit": "r11",
+        "from": 224,
+        "to": 248,
+        "C": [
+          146,
+          151
+        ]
+      }
+    },
+    {
+      "receivedAt": 249,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "id": "m-b10",
+        "zone": "Z2",
+        "from": 208,
+        "to": 248,
+        "kWh": [
+          6.79,
+          7.07
+        ],
+        "material": "B10",
+        "state": "electric-only"
+      }
+    },
+    {
+      "receivedAt": 251,
+      "device": "qc",
+      "type": "finish",
+      "payload": {
+        "part": "B10",
+        "fit": "r11",
+        "result": "pass",
+        "at": 250
+      }
+    },
+    {
+      "receivedAt": 254,
+      "device": "dock",
+      "type": "loaded",
+      "payload": {
+        "order": "C",
+        "part": "B10",
+        "receipt": "C51",
+        "at": 253
+      }
+    },
+    {
+      "receivedAt": 255,
+      "device": "air",
+      "type": "position",
+      "payload": {
+        "source": "recovery",
+        "cmd": "s7",
+        "zone": "transition",
+        "at": 254
+      }
+    },
+    {
+      "receivedAt": 264,
+      "device": "air",
+      "type": "position",
+      "payload": {
+        "source": "recovery",
+        "cmd": "s7",
+        "zone": "Z2",
+        "at": 263
+      }
+    },
+    {
+      "receivedAt": 257,
+      "device": "K5",
+      "type": "temperature",
+      "payload": {
+        "part": "B11",
+        "zone": "Z1",
+        "fit": "r12",
+        "from": 224,
+        "to": 256,
+        "C": [
+          163,
+          163
+        ]
+      }
+    },
+    {
+      "receivedAt": 257,
+      "device": "electric",
+      "type": "interval",
+      "payload": {
+        "id": "m-b11",
+        "zone": "Z1",
+        "from": 240,
+        "to": 256,
+        "kWh": [
+          0.25,
+          0.35
+        ],
+        "material": "B11",
+        "state": "backup"
+      }
+    },
+    {
+      "receivedAt": 261,
+      "device": "qc",
+      "type": "finish",
+      "payload": {
+        "part": "B11",
+        "fit": "r12",
+        "result": "pass",
+        "at": 260
+      }
+    },
+    {
+      "receivedAt": 265,
+      "device": "dock",
+      "type": "loaded",
+      "payload": {
+        "order": "D",
+        "part": "B11",
+        "receipt": "D41",
+        "at": 264
+      }
+    },
+    {
+      "receivedAt": 273,
+      "device": "K7",
+      "type": "enter",
+      "payload": {
+        "part": "B13",
+        "zone": "Z2",
+        "fit": "r14",
+        "at": 272
+      }
+    },
+    {
+      "receivedAt": 281,
+      "device": "K8",
+      "type": "enter",
+      "payload": {
+        "part": "B14",
+        "zone": "Z1",
+        "fit": "r15",
+        "at": 280
+      }
+    },
+    {
+      "receivedAt": 286,
+      "device": "K6",
+      "type": "temperature",
+      "payload": {
+        "part": "B12",
+        "zone": "Z2",
+        "fit": "r13",
+        "from": 230,
+        "to": 285,
+        "C": [
+          50,
+          154
+        ]
+      }
+    }
+  ],
+  "extraLoads": {
+    "B10": {
+      "family": "thin",
+      "rack": "K4",
+      "note": "新一批配件，订单 C 绑定",
+      "registeredAt": 208
+    },
+    "B11": {
+      "family": "body",
+      "rack": "K5",
+      "note": "新车体，订单 D",
+      "registeredAt": 209
+    },
+    "B12": {
+      "family": "thin",
+      "rack": "K6",
+      "note": "后来接到的小单 E 配件",
+      "registeredAt": 225
+    },
+    "B13": {
+      "family": "thin",
+      "rack": "K7",
+      "note": "",
+      "registeredAt": 265
+    },
+    "B14": {
+      "family": "body",
+      "rack": "K8",
+      "note": "",
+      "registeredAt": 273
+    }
+  },
+  "extraOrders": {
+    "C": {
+      "id": "C",
+      "item": "B10",
+      "family": "thin",
+      "maxKgCO2": 2.6,
+      "due": 262,
+      "substitute": [],
+      "note": "低碳上限订单",
+      "registeredAt": 208
+    },
+    "D": {
+      "id": "D",
+      "item": "B11",
+      "family": "body",
+      "maxKgCO2": 6,
+      "due": 300,
+      "substitute": [],
+      "note": "",
+      "registeredAt": 209
+    },
+    "E": {
+      "id": "E",
+      "item": "B12",
+      "family": "thin",
+      "maxKgCO2": 2,
+      "due": 320,
+      "substitute": [],
+      "note": "",
+      "registeredAt": 225
+    },
+    "F": {
+      "id": "F",
+      "item": "B13",
+      "family": "thin",
+      "maxKgCO2": 2,
+      "due": 330,
+      "substitute": [],
+      "note": "",
+      "registeredAt": 265
+    },
+    "G": {
+      "id": "G",
+      "item": "B14",
+      "family": "body",
+      "maxKgCO2": 8,
+      "due": 300,
+      "substitute": [],
+      "note": "",
+      "registeredAt": 273
+    }
+  },
+  "actions": [
+    {
+      "id": "ACT-mx9oeepo-1",
+      "at": 207,
+      "kind": "merge-shift",
+      "shifts": [
+        "白班",
+        "夜班"
+      ],
+      "batch": "BATCH-2026-12-04",
+      "note": "合并班次统一取证；设备补报与重送仍按原始事件保留"
+    },
+    {
+      "id": "ACT-mx9oeepp-2",
+      "at": 208,
+      "kind": "set-electric",
+      "zone": "Z1",
+      "kw": 8,
+      "note": "仿真电炉 Z1 功率命令 8kW"
+    },
+    {
+      "id": "ACT-mx9oeepp-3",
+      "at": 208,
+      "kind": "register-part",
+      "part": "B10",
+      "family": "thin",
+      "rack": "K4",
+      "note": "新一批配件，订单 C 绑定"
+    },
+    {
+      "id": "ACT-mx9oeepq-4",
+      "at": 208,
+      "kind": "register-order",
+      "order": "C",
+      "item": "B10",
+      "family": "thin",
+      "due": 262,
+      "maxKgCO2": 2.6
+    },
+    {
+      "id": "ACT-mx9oeepr-5",
+      "at": 208,
+      "kind": "set-electric",
+      "zone": "Z2",
+      "kw": 16,
+      "note": "仿真电炉 Z2 功率命令 16kW"
+    },
+    {
+      "id": "ACT-mx9oeepr-6",
+      "at": 209,
+      "kind": "register-part",
+      "part": "B11",
+      "family": "body",
+      "rack": "K5",
+      "note": "新车体，订单 D"
+    },
+    {
+      "id": "ACT-mx9oeeps-7",
+      "at": 209,
+      "kind": "register-order",
+      "order": "D",
+      "item": "B11",
+      "family": "body",
+      "due": 300,
+      "maxKgCO2": 6
+    },
+    {
+      "id": "DLV-mx9oeept-8",
+      "at": 210,
+      "kind": "deliver",
+      "orderId": "A",
+      "mode": "substitute",
+      "orderItem": "B8",
+      "partId": "B9",
+      "receiptId": null,
+      "operator": "调度员·林",
+      "status": "released",
+      "gates": {
+        "registered": true,
+        "family": true,
+        "familyBasis": "同族",
+        "quality": true,
+        "carbon": true,
+        "carbonStatus": "within",
+        "due": true,
+        "lateMin": 0
+      },
+      "carbon": {
+        "cap": 1.7,
+        "status": "within",
+        "range": [
+          0.385,
+          0.63
+        ],
+        "central": 0.51,
+        "withinBestCase": true,
+        "withinWorstCase": true,
+        "gapCentral": 0,
+        "gapConservative": 0,
+        "marginBest": 1.32,
+        "marginWorst": 1.07
+      },
+      "variance": null,
+      "equivalenceCertificate": "EQ-mx9oeept-9",
+      "note": "以等效合格件 B9 替代原配件 B8 履行订单 A"
+    },
+    {
+      "id": "ACT-mx9oeepv-11",
+      "at": 225,
+      "kind": "register-part",
+      "part": "B12",
+      "family": "thin",
+      "rack": "K6",
+      "note": "后来接到的小单 E 配件"
+    },
+    {
+      "id": "ACT-mx9oeepv-12",
+      "at": 225,
+      "kind": "register-order",
+      "order": "E",
+      "item": "B12",
+      "family": "thin",
+      "due": 320,
+      "maxKgCO2": 2
+    },
+    {
+      "id": "DLV-mx9oeepy-13",
+      "at": 246,
+      "kind": "deliver",
+      "orderId": "B",
+      "mode": "original",
+      "orderItem": "B7",
+      "partId": "B7",
+      "receiptId": "B31",
+      "operator": "终检·周",
+      "status": "released",
+      "gates": {
+        "registered": true,
+        "family": true,
+        "familyBasis": "同族",
+        "quality": true,
+        "carbon": true,
+        "carbonStatus": "within",
+        "due": false,
+        "lateMin": 16
+      },
+      "carbon": {
+        "cap": 5.2,
+        "status": "within",
+        "range": [
+          1.7605,
+          3.240166666666667
+        ],
+        "central": 2.5,
+        "withinBestCase": true,
+        "withinWorstCase": true,
+        "gapCentral": 0,
+        "gapConservative": 0,
+        "marginBest": 3.44,
+        "marginWorst": 1.96
+      },
+      "variance": null,
+      "equivalenceCertificate": null,
+      "note": "原件 B7 质量与碳上限均满足，合同放行；较交期 230 晚 16 分钟"
+    },
+    {
+      "id": "ACT-mx9oeepy-15",
+      "at": 248,
+      "kind": "set-electric",
+      "zone": "Z1",
+      "kw": 6,
+      "note": "仿真电炉 Z1 功率命令 6kW"
+    },
+    {
+      "id": "DLV-mx9oeepz-16",
+      "at": 252,
+      "kind": "deliver",
+      "orderId": "C",
+      "mode": "original",
+      "orderItem": "B10",
+      "partId": "B10",
+      "receiptId": "C51",
+      "operator": "客户代表·陈（线上确认）",
+      "status": "released",
+      "gates": {
+        "registered": true,
+        "family": true,
+        "familyBasis": "同族",
+        "quality": true,
+        "carbon": false,
+        "carbonStatus": "uncertain",
+        "due": true,
+        "lateMin": 0
+      },
+      "carbon": {
+        "cap": 2.6,
+        "status": "uncertain",
+        "range": [
+          2.3765,
+          3.1815
+        ],
+        "central": 2.78,
+        "withinBestCase": true,
+        "withinWorstCase": false,
+        "gapCentral": 0.18,
+        "gapConservative": 0.58,
+        "marginBest": 0.22,
+        "marginWorst": -0.58
+      },
+      "variance": "VAR-mx9oeepz-17",
+      "equivalenceCertificate": null,
+      "note": "原件 B10 交货并登记碳差额接受（0.18kg CO₂ 中枢差额）"
+    },
+    {
+      "id": "ACT-mx9oeepz-19",
+      "at": 254,
+      "kind": "damper-redirect",
+      "cmd": "s7",
+      "fromZone": "Z1",
+      "toZone": "Z2",
+      "reason": "B7/B11 已基本完成，把回收热风改回 Z2 支援晚到薄板；改向到位与热风实际到位的延迟进入取证"
+    },
+    {
+      "id": "DLV-mx9oeeq1-20",
+      "at": 262,
+      "kind": "deliver",
+      "orderId": "D",
+      "mode": "original",
+      "orderItem": "B11",
+      "partId": "B11",
+      "receiptId": "D41",
+      "operator": "终检·周",
+      "status": "released",
+      "gates": {
+        "registered": true,
+        "family": true,
+        "familyBasis": "同族",
+        "quality": true,
+        "carbon": true,
+        "carbonStatus": "within",
+        "due": true,
+        "lateMin": 0
+      },
+      "carbon": {
+        "cap": 6,
+        "status": "within",
+        "range": [
+          0.4235,
+          0.9415
+        ],
+        "central": 0.68,
+        "withinBestCase": true,
+        "withinWorstCase": true,
+        "gapCentral": 0,
+        "gapConservative": 0,
+        "marginBest": 5.58,
+        "marginWorst": 5.06
+      },
+      "variance": null,
+      "equivalenceCertificate": null,
+      "note": "原件 B11 质量与碳上限均满足，合同放行"
+    },
+    {
+      "id": "ACT-mx9oeeq1-22",
+      "at": 265,
+      "kind": "register-part",
+      "part": "B13",
+      "family": "thin",
+      "rack": "K7",
+      "note": ""
+    },
+    {
+      "id": "ACT-mx9oeeq1-23",
+      "at": 265,
+      "kind": "register-order",
+      "order": "F",
+      "item": "B13",
+      "family": "thin",
+      "due": 330,
+      "maxKgCO2": 2
+    },
+    {
+      "id": "ACT-mx9oeeq2-24",
+      "at": 273,
+      "kind": "register-part",
+      "part": "B14",
+      "family": "body",
+      "rack": "K8",
+      "note": ""
+    },
+    {
+      "id": "ACT-mx9oeeq2-25",
+      "at": 273,
+      "kind": "register-order",
+      "order": "G",
+      "item": "B14",
+      "family": "body",
+      "due": 300,
+      "maxKgCO2": 8
+    }
+  ],
+  "reservations": [
+    {
+      "id": "promise:B7",
+      "kind": "protected-body",
+      "priority": 100,
+      "part": "B7",
+      "familyId": "body",
+      "zone": "Z1",
+      "from": 207,
+      "to": 261,
+      "minutes": 54,
+      "kw": 20,
+      "label": "已进入车体 B7（族 body）的最低固化能力：连续保持 31min + 升温 23min"
+    },
+    {
+      "id": "promise:B14",
+      "kind": "protected-body",
+      "priority": 100,
+      "part": "B14",
+      "familyId": "body",
+      "zone": "Z1",
+      "from": 286,
+      "to": 340,
+      "minutes": 54,
+      "kw": 20,
+      "label": "已进入车体 B14（族 body）的最低固化能力：连续保持 31min + 升温 23min"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "DLV-mx9oeept-8",
+      "at": 210,
+      "orderId": "A",
+      "mode": "substitute",
+      "orderItem": "B8",
+      "partId": "B9",
+      "receiptId": null,
+      "operator": "调度员·林",
+      "status": "released",
+      "gates": {
+        "registered": true,
+        "family": true,
+        "familyBasis": "同族",
+        "quality": true,
+        "carbon": true,
+        "carbonStatus": "within",
+        "due": true,
+        "lateMin": 0
+      },
+      "carbon": {
+        "cap": 1.7,
+        "status": "within",
+        "range": [
+          0.385,
+          0.63
+        ],
+        "central": 0.51,
+        "withinBestCase": true,
+        "withinWorstCase": true,
+        "gapCentral": 0,
+        "gapConservative": 0,
+        "marginBest": 1.32,
+        "marginWorst": 1.07
+      },
+      "variance": null,
+      "equivalenceCertificate": "EQ-mx9oeept-9",
+      "note": "以等效合格件 B9 替代原配件 B8 履行订单 A"
+    },
+    {
+      "id": "DLV-mx9oeepy-13",
+      "at": 246,
+      "orderId": "B",
+      "mode": "original",
+      "orderItem": "B7",
+      "partId": "B7",
+      "receiptId": "B31",
+      "operator": "终检·周",
+      "status": "released",
+      "gates": {
+        "registered": true,
+        "family": true,
+        "familyBasis": "同族",
+        "quality": true,
+        "carbon": true,
+        "carbonStatus": "within",
+        "due": false,
+        "lateMin": 16
+      },
+      "carbon": {
+        "cap": 5.2,
+        "status": "within",
+        "range": [
+          1.7605,
+          3.240166666666667
+        ],
+        "central": 2.5,
+        "withinBestCase": true,
+        "withinWorstCase": true,
+        "gapCentral": 0,
+        "gapConservative": 0,
+        "marginBest": 3.44,
+        "marginWorst": 1.96
+      },
+      "variance": null,
+      "equivalenceCertificate": null,
+      "note": "原件 B7 质量与碳上限均满足，合同放行；较交期 230 晚 16 分钟"
+    },
+    {
+      "id": "DLV-mx9oeepz-16",
+      "at": 252,
+      "orderId": "C",
+      "mode": "original",
+      "orderItem": "B10",
+      "partId": "B10",
+      "receiptId": "C51",
+      "operator": "客户代表·陈（线上确认）",
+      "status": "released",
+      "gates": {
+        "registered": true,
+        "family": true,
+        "familyBasis": "同族",
+        "quality": true,
+        "carbon": false,
+        "carbonStatus": "uncertain",
+        "due": true,
+        "lateMin": 0
+      },
+      "carbon": {
+        "cap": 2.6,
+        "status": "uncertain",
+        "range": [
+          2.3765,
+          3.1815
+        ],
+        "central": 2.78,
+        "withinBestCase": true,
+        "withinWorstCase": false,
+        "gapCentral": 0.18,
+        "gapConservative": 0.58,
+        "marginBest": 0.22,
+        "marginWorst": -0.58
+      },
+      "variance": "VAR-mx9oeepz-17",
+      "equivalenceCertificate": null,
+      "note": "原件 B10 交货并登记碳差额接受（0.18kg CO₂ 中枢差额）"
+    },
+    {
+      "id": "DLV-mx9oeeq1-20",
+      "at": 262,
+      "orderId": "D",
+      "mode": "original",
+      "orderItem": "B11",
+      "partId": "B11",
+      "receiptId": "D41",
+      "operator": "终检·周",
+      "status": "released",
+      "gates": {
+        "registered": true,
+        "family": true,
+        "familyBasis": "同族",
+        "quality": true,
+        "carbon": true,
+        "carbonStatus": "within",
+        "due": true,
+        "lateMin": 0
+      },
+      "carbon": {
+        "cap": 6,
+        "status": "within",
+        "range": [
+          0.4235,
+          0.9415
+        ],
+        "central": 0.68,
+        "withinBestCase": true,
+        "withinWorstCase": true,
+        "gapCentral": 0,
+        "gapConservative": 0,
+        "marginBest": 5.58,
+        "marginWorst": 5.06
+      },
+      "variance": null,
+      "equivalenceCertificate": null,
+      "note": "原件 B11 质量与碳上限均满足，合同放行"
+    }
+  ],
+  "equivalenceCertificates": [
+    {
+      "id": "EQ-mx9oeept-9",
+      "issuedAt": 210,
+      "orderId": "A",
+      "originalItem": "B8",
+      "substitutePart": "B9",
+      "family": "thin",
+      "basis": {
+        "cure": {
+          "fit": "r10",
+          "curedAt": 176,
+          "bestRunMin": 28,
+          "holdMin": 23
+        },
+        "qcAt": 189,
+        "carbonKgRange": [
+          0.385,
+          0.63
+        ],
+        "capKgCO2": 1.7,
+        "worstCaseWithinCap": true
+      },
+      "note": "B9 与 B8 同族 thin：测温 [153,181] 包络 144-148，连续达标 28≥23min（t176 可证完成）；QC pass@189；电表 1.1-1.4kWh，保守 CO2 0.63kg ≤ 订单 A 上限 1.7kg"
+    }
+  ],
+  "variances": [
+    {
+      "id": "VAR-mx9oeepz-17",
+      "at": 252,
+      "orderId": "C",
+      "partId": "B10",
+      "capKgCO2": 2.6,
+      "carbonKgRange": [
+        2.3765,
+        3.1815
+      ],
+      "centralKgCO2": 2.78,
+      "gapCentralKg": 0.18,
+      "gapConservativeKg": 0.58,
+      "acceptedBy": "客户代表·陈（线上确认）",
+      "note": "回收热误区期间 Z2 全电加热，B10 质量按薄件标准合格；碳证据区间跨越 2.6kg 上限，合同方接受中枢差额"
+    }
+  ],
+  "clock": 286
+}
